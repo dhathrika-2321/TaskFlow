@@ -6,7 +6,7 @@ import RecentTasks from './components/RecentTasks.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import StatCard from './components/StatCard.jsx'
 
-const API_URL = 'http://localhost:5000/api/tasks'
+const API_URL = `${import.meta.env.VITE_API_URL}/api/tasks`
 
 function App() {
   const [activeSection, setActiveSection] = useState('Dashboard')
@@ -16,7 +16,6 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Fetch tasks from MongoDB
   useEffect(() => {
     async function fetchTasks() {
       try {
@@ -30,9 +29,7 @@ function App() {
         setTasks(data.map(task => ({ ...task, id: task._id })))
         setError('')
       } catch (err) {
-        setError(
-          'Unable to connect to the server. Please make sure the backend is running.'
-        )
+        setError('Unable to connect to the server. Please try again.')
       } finally {
         setLoading(false)
       }
@@ -41,7 +38,6 @@ function App() {
     fetchTasks()
   }, [])
 
-  // Dashboard statistics
   const stats = useMemo(() => [
     {
       label: 'Total Tasks',
@@ -77,7 +73,6 @@ function App() {
     ? tasks.filter(task => task.status === 'Completed')
     : tasks
 
-  // Create a task
   async function handleCreateTask(task) {
     try {
       setError('')
@@ -102,7 +97,6 @@ function App() {
     }
   }
 
-  // Update a task
   async function handleEditTask(updatedTask) {
     try {
       setError('')
@@ -133,7 +127,6 @@ function App() {
     }
   }
 
-  // Delete a task
   async function handleDeleteTask(taskId) {
     if (!window.confirm('Are you sure you want to delete this task?')) {
       return
@@ -152,9 +145,7 @@ function App() {
         throw new Error(data.message || 'Unable to delete task')
       }
 
-      setTasks(current =>
-        current.filter(task => task.id !== taskId)
-      )
+      setTasks(current => current.filter(task => task.id !== taskId))
     } catch (err) {
       setError(err.message || 'Unable to delete task. Please try again.')
     }
@@ -173,7 +164,6 @@ function App() {
         />
 
         <div className="dashboard-content">
-
           {error && (
             <p
               role="alert"
@@ -193,15 +183,9 @@ function App() {
             <p>Loading tasks...</p>
           ) : (
             <>
-              <section
-                className="stats-grid"
-                aria-label="Task statistics"
-              >
+              <section className="stats-grid" aria-label="Task statistics">
                 {stats.map(stat => (
-                  <StatCard
-                    key={stat.label}
-                    {...stat}
-                  />
+                  <StatCard key={stat.label} {...stat} />
                 ))}
               </section>
 
@@ -234,7 +218,6 @@ function App() {
   )
 }
 
-// Add Task Dialog
 function AddTaskDialog({ onClose, onCreate }) {
   function handleSubmit(event) {
     event.preventDefault()
@@ -254,22 +237,15 @@ function AddTaskDialog({ onClose, onCreate }) {
     <div
       className="modal-backdrop"
       onMouseDown={event => {
-        if (event.target === event.currentTarget) {
-          onClose()
-        }
+        if (event.target === event.currentTarget) onClose()
       }}
     >
-      <section
-        className="task-dialog"
-        role="dialog"
-        aria-modal="true"
-      >
+      <section className="task-dialog" role="dialog" aria-modal="true">
         <div className="dialog-heading">
           <div>
             <p className="eyebrow">YOUR WORKSPACE</p>
             <h2>Create a task</h2>
           </div>
-
           <button
             type="button"
             className="icon-button dialog-close"
@@ -304,11 +280,7 @@ function AddTaskDialog({ onClose, onCreate }) {
           <div className="form-row">
             <label>
               Due date
-              <input
-                name="dueDate"
-                type="date"
-                required
-              />
+              <input name="dueDate" type="date" required />
             </label>
 
             <label>
@@ -331,18 +303,10 @@ function AddTaskDialog({ onClose, onCreate }) {
           </label>
 
           <div className="dialog-actions">
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={onClose}
-            >
+            <button type="button" className="button button-secondary" onClick={onClose}>
               Cancel
             </button>
-
-            <button
-              type="submit"
-              className="button button-primary"
-            >
+            <button type="submit" className="button button-primary">
               Create task →
             </button>
           </div>
@@ -352,7 +316,6 @@ function AddTaskDialog({ onClose, onCreate }) {
   )
 }
 
-// Edit Task Dialog
 function EditTaskDialog({ task, onClose, onSave }) {
   function handleSubmit(event) {
     event.preventDefault()
@@ -373,22 +336,15 @@ function EditTaskDialog({ task, onClose, onSave }) {
     <div
       className="modal-backdrop"
       onMouseDown={event => {
-        if (event.target === event.currentTarget) {
-          onClose()
-        }
+        if (event.target === event.currentTarget) onClose()
       }}
     >
-      <section
-        className="task-dialog"
-        role="dialog"
-        aria-modal="true"
-      >
+      <section className="task-dialog" role="dialog" aria-modal="true">
         <div className="dialog-heading">
           <div>
             <p className="eyebrow">YOUR WORKSPACE</p>
             <h2>Edit task</h2>
           </div>
-
           <button
             type="button"
             className="icon-button dialog-close"
@@ -401,12 +357,7 @@ function EditTaskDialog({ task, onClose, onSave }) {
         <form className="task-form" onSubmit={handleSubmit}>
           <label>
             Task title
-            <input
-              name="title"
-              defaultValue={task.title}
-              required
-              maxLength="90"
-            />
+            <input name="title" defaultValue={task.title} required maxLength="90" />
           </label>
 
           <label>
@@ -425,21 +376,14 @@ function EditTaskDialog({ task, onClose, onSave }) {
               <input
                 name="dueDate"
                 type="date"
-                defaultValue={
-                  task.dueDate
-                    ? String(task.dueDate).slice(0, 10)
-                    : ''
-                }
+                defaultValue={task.dueDate ? String(task.dueDate).slice(0, 10) : ''}
                 required
               />
             </label>
 
             <label>
               Priority
-              <select
-                name="priority"
-                defaultValue={task.priority}
-              >
+              <select name="priority" defaultValue={task.priority}>
                 <option>Low</option>
                 <option>Medium</option>
                 <option>High</option>
@@ -449,10 +393,7 @@ function EditTaskDialog({ task, onClose, onSave }) {
 
           <label>
             Status
-            <select
-              name="status"
-              defaultValue={task.status}
-            >
+            <select name="status" defaultValue={task.status}>
               <option>To Do</option>
               <option>In Progress</option>
               <option>Completed</option>
@@ -460,18 +401,10 @@ function EditTaskDialog({ task, onClose, onSave }) {
           </label>
 
           <div className="dialog-actions">
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={onClose}
-            >
+            <button type="button" className="button button-secondary" onClick={onClose}>
               Cancel
             </button>
-
-            <button
-              type="submit"
-              className="button button-primary"
-            >
+            <button type="submit" className="button button-primary">
               Save changes →
             </button>
           </div>
