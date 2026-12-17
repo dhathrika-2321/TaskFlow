@@ -96,6 +96,16 @@ mongoose
       console.log(`TaskFlow server running on port ${PORT}`);
     });
   })
+  
   .catch((error) => {
-    console.error("MongoDB connection failed:", error.message);
+    console.log("ERROR:", error.message);
+
+    if (error.reason && error.reason.servers) {
+      for (const [address, server] of error.reason.servers) {
+        console.log("SERVER:", address);
+        console.log("SERVER ERROR:", server.error?.message);
+        console.log("ERROR CODE:", server.error?.code);
+      }
+    }
   });
+

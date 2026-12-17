@@ -1,3 +1,4 @@
+
 const navigationItems = [
   { label: 'Dashboard', icon: 'dashboard' },
   { label: 'My Tasks', icon: 'tasks' },
@@ -11,7 +12,11 @@ function NavigationIcon({ name }) {
     completed: <><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></>,
   }
 
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[name]}
+    </svg>
+  )
 }
 
 function Sidebar({ activeSection, onNavigate }) {
@@ -22,12 +27,16 @@ function Sidebar({ activeSection, onNavigate }) {
         onNavigate('Dashboard')
       }}>
         <span className="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5 9.2 17 19 7" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
         </span>
         <span className="brand-name">taskflow<span>.</span></span>
       </a>
 
       <div className="sidebar-label">WORKSPACE</div>
+
       <nav className="sidebar-nav" aria-label="Main navigation">
         {navigationItems.map((item) => (
           <button
@@ -52,10 +61,11 @@ function Sidebar({ activeSection, onNavigate }) {
           <div className="tip-progress"><span /></div>
           <span className="tip-caption">Your week is looking good</span>
         </div>
+
         <div className="profile">
-          <div className="profile-avatar">AM</div>
+          <div className="profile-avatar">D</div>
           <div className="profile-details">
-            <span className="profile-name">Alex Morgan</span>
+            <span className="profile-name">Moluguram Dhathrika</span>
             <span className="profile-role">Personal workspace</span>
           </div>
           <span className="profile-menu" aria-hidden="true">···</span>
